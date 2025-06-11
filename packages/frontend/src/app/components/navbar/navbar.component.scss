@@ -1,0 +1,52 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background-color: #333;
+  padding: 1rem;
+}
+
+.navbar-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.navbar-brand {
+  color: white;
+  text-decoration: none;
+  font-size: 1.5rem;
+}
+.select-label {
+  color: white;
+  margin-right: 1rem;
+  font-size: 1rem;
+}
+.navbar-select {
+  width: 300px;
+  padding: 0.5rem;
+  border: 2px solid #555;
+  border-radius: 4px;
+  background-color: #444;
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.3s ease;
+
+  &:hover {
+    border-color: #666;
+  }
+
+  &:focus {
+    border-color: #777;
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.2);
+  }
+
+  option {
+    background-color: #444;
+    color: white;
+  }
+}

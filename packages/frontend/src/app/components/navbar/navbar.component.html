@@ -1,0 +1,11 @@
+<nav class="navbar">
+  <div class="navbar-container">
+    <h1 class="navbar-brand">Cart challenger</h1>
+    
+    <label for="client" class="select-label">Client:
+      <select id="client" class="navbar-select" [(ngModel)]="selectedClientId" (change)="onClientSelect($event)">
+        <option *ngFor="let item of clients" [value]="item.id">{{item.name}}</option>
+      </select>
+    </label>
+  </div>
+</nav>
