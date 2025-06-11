@@ -3,15 +3,9 @@
   "compilerOptions": {
     "rootDir": ".",
     "baseUrl": ".",
-    "paths": {
-      "@/*": ["src/*"],
-      "#/*": ["tests/*"]
-    },
-    "types": [
-      "node"
-    ],
+    "types": ["node"]
     // "outDir": "./dist"
   },
-  "include": ["src/**/*.ts", "tests/**/*.ts", "prisma/**/*.ts"],
+  "include": ["src/**/*.ts", "prisma/**/*.ts"],
   "exclude": ["node_modules", "dist"]
 }
