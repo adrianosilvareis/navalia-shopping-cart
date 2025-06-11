@@ -1,0 +1,17 @@
+{
+  "extends": "@libs/tsconfig-lib",
+  "compilerOptions": {
+    "rootDir": ".",
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"],
+      "#/*": ["tests/*"]
+    },
+    "types": [
+      "node"
+    ],
+    // "outDir": "./dist"
+  },
+  "include": ["src/**/*.ts", "tests/**/*.ts", "prisma/**/*.ts"],
+  "exclude": ["node_modules", "dist"]
+}
