@@ -1,6 +1,6 @@
 import { AllClientsListController } from "../infrastructure/controllers/all-clients-list.controller";
 import { PostgresClientsRepository } from "../infrastructure/repository/postgres-clients.repository";
-import { AllClientsListServices } from "../infrastructure/services/all-clients-list.services";
+import { AllClientsListServices } from "../infrastructure/services/all-clients-list.service";
 import { databaseClient } from "../../config/database";
 
 const repository = new PostgresClientsRepository(databaseClient);

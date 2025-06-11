@@ -1,5 +1,5 @@
 import { Express, Request, Response } from "express";
-import { allClientsListController } from "./all-client-list.factory";
+import { allClientsListController } from "./all-clients-list.factory";
 
 export const allClientListRouter = (app: Express) => {
   

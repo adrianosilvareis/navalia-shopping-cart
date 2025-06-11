@@ -1,9 +1,9 @@
 import { Client as ClientPrisma } from "generated/prisma";
 import { MemoryClientsRepository } from "../repository/memory-clients.repository";
-import { AllClientsListServices } from "./all-clients-list.services";
+import { AllClientsListServices } from "./all-clients-list.service";
 import { Client } from "../../domain/entities/client";
 
-describe('AllClientsListServices', () => {
+describe('AllClientsListService', () => {
   let allClientsListServices: AllClientsListServices;
   let clientsRepository: MemoryClientsRepository;
 
