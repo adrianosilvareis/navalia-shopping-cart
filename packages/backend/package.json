@@ -6,7 +6,7 @@
   "scripts": {
     "start": "ts-node src/index.ts",
     "postinstall": "prisma generate",
-    "test": "jest"
+    "test": "jest --silent"
   },
   "prisma": {
     "seed": "ts-node prisma/seed.ts"

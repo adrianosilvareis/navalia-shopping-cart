@@ -4,31 +4,34 @@ export type CartItem = {
   productId: string;
   quantity: number;
   price: number;
-}
+};
 
 // improvement point: use a library to handle money, such as money.js or decimal.js
 export class Cart {
-
-  itens: CartItem[];
-  client: Client
+  id: string;
+  items: CartItem[];
+  client: Client;
   total: number;
   count: number;
   discount: number;
+  totalWithDiscount: number;
 
-  constructor(itens: CartItem[], client:Client) {
-    this.itens = itens;
+  constructor(id: string, items: CartItem[], client: Client) {
+    this.id = id;
+    this.items = items;
     this.client = client;
     this.total = this.calculateTotal();
     this.count = this.countItems();
-    this.discount = this.applyDiscount();
+    this.totalWithDiscount = this.applyDiscount();
+    this.discount = Number((this.total - this.totalWithDiscount).toFixed(2));
   }
 
   private countItems(): number {
-    return this.itens.reduce((acc, item) => acc + item.quantity, 0);
+    return this.items.reduce((acc, item) => acc + item.quantity, 0);
   }
 
   private applyDiscount(): number {
-    if (this.client.type === 'COMMON') {
+    if (this.client.type === "COMMON") {
       return Number((this.total - this.cheapestItemDiscount()).toFixed(2));
     }
 
@@ -42,11 +45,15 @@ export class Cart {
   }
 
   private calculateTotal(): number {
-    return Number(this.itens.reduce((acc, item) => acc + (item.price * item.quantity), 0).toFixed(2));
+    return Number(
+      this.items
+        .reduce((acc, item) => acc + item.price * item.quantity, 0)
+        .toFixed(2)
+    );
   }
 
   private cheapestItemDiscount(): number {
-    const sortedItems = [...this.itens].sort((a, b) => a.price - b.price);
+    const sortedItems = [...this.items].sort((a, b) => a.price - b.price);
     const discountItens = Math.floor(this.count / 3);
 
     let remainingDiscounts = discountItens;

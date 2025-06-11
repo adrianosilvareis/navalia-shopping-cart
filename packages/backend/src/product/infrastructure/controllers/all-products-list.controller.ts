@@ -7,6 +7,7 @@ export class AllProductsListController implements Controller {
 
   async handler(_request?: HttpRequest): Promise<HttpResponse> {
     try {
+      console.log("AllProductsListController handler called");
       const products = await this.allProductsListUseCase.listAll();
       
       // Improvement point: create a class to format the response
@@ -15,6 +16,7 @@ export class AllProductsListController implements Controller {
         body: products,
       };
     } catch (error) {
+      console.error("Error in AllProductsListController:", error);
       return {
         statusCode: 500,
         body: { error: "Internal Server Error" },

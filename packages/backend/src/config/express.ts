@@ -2,6 +2,7 @@ import express, { Application } from 'express';
 import cors from 'cors';
 import { setupClientRoutes } from "../client";
 import { setupProductRoutes } from "../product";
+import { setupCartRoutes } from "../cart";
 
 export function createExpressApp(): Application {
   const app = express();
@@ -14,6 +15,7 @@ export function createExpressApp(): Application {
   // setup routes
   setupClientRoutes(app);
   setupProductRoutes(app);
+  setupCartRoutes(app);
 
   // Basic health check route
   app.get("/health", (_req, res) => {
