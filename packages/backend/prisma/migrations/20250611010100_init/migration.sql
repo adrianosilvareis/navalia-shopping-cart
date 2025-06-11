@@ -5,7 +5,7 @@ CREATE TYPE "ClientType" AS ENUM ('COMMON', 'VIP');
 CREATE TABLE "Client" (
     "id" TEXT NOT NULL,
     "email" TEXT NOT NULL,
-    "name" TEXT,
+    "name" TEXT  NOT NULL,
     "type" "ClientType" NOT NULL DEFAULT 'COMMON',
 
     CONSTRAINT "Client_pkey" PRIMARY KEY ("id")
