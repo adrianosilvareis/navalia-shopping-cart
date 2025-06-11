@@ -1,0 +1,12 @@
+<div class="product-list">
+  <h2>Products</h2>
+  <ul>
+    <li *ngFor="let product of products$ | async" [value]="product.id">{{product.name}}
+      <div class="product-item">
+        <h3>{{product.name}}</h3>
+        <p>Price: ${{product.price}}</p>
+        <button class="buy-button" (click)="addToCart(product)">Add to Cart</button>
+      </div>
+    </li>
+  </ul>
+</div>
