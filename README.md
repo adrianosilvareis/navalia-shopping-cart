@@ -1,5 +1,8 @@
 # Shopping Cart Challenge
 
+![image](image.png)
+
+
 ## Quick Start Guide
 
 ### Prerequisites
