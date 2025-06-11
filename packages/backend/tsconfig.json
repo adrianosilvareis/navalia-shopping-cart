@@ -3,7 +3,7 @@
   "compilerOptions": {
     "rootDir": ".",
     "baseUrl": ".",
-    "types": ["node"]
+    "types": ["node", "jest"]
     // "outDir": "./dist"
   },
   "include": ["src/**/*.ts", "prisma/**/*.ts"],
